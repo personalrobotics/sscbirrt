@@ -40,7 +40,7 @@ PYBIND11_MODULE(_native_mujoco, m) {
   py::module_::import("sscbirrt._native");
   m.doc() = "sscbirrt::mujoco: an owned MuJoCo scene and immutable snapshots (docs/native-design.md, v1.7.0)";
 
-  m.def("compiled_mujoco_version", &mujoco::compiled_mujoco_version_string, "The MuJoCo this module was built against, e.g. '3.14.0'.");
+  m.def("compiled_mujoco_version", &mujoco::compiled_mujoco_version_string, "The MuJoCo this module was built against, e.g. '4.0.1'.");
   m.def("loaded_mujoco_version", [] {
     const int v = mujoco::loaded_mujoco_version();
     return std::to_string(v / 1000000) + "." + std::to_string((v / 1000) % 1000) + "." + std::to_string(v % 1000);

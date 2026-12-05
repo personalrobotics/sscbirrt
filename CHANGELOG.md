@@ -6,6 +6,25 @@ follows [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+sscbirrt moves to MuJoCo 4.0.1 (#290, step 3 of personalrobotics/robot-code#205).
+
+### Changed
+- **The `mujoco` extra and the build pin `mujoco==4.0.1`.** `sscbirrt._native_mujoco` is built against it and
+  refuses any other MuJoCo. 4.0.1 is the floor, because it fixes 4.0.0's sparse-Cholesky solver bug.
+  - MuJoCo 4 splits its distribution: `mujoco` installs `mujoco-core`, which holds the bindings and the C library.
+  - The library stays in the `mujoco/` package directory, so the extension's rpath (`@loader_path/../mujoco` on
+    macOS) is unchanged.
+  - The Linux wheel's repair step excludes `libmujoco.so.4.0.1`.
+- **Python 3.11 or later is required:** MuJoCo 4 drops 3.10. Release wheels are built for CPython 3.11 through
+  3.14, and CI tests 3.11 through 3.13. A Python 3.10 user stays on 3.16.x.
+- **A geom contained entirely inside another now counts as a contact.** On MuJoCo 3.14.0, a box wholly inside a
+  cylinder reported no contact; on 4.0.1 it reports one. So a held object that encloses a finger contacts that
+  finger unless the finger is allowed.
+  - The derived gripper-subtree rule (`allowed_bodies=None`) allows the finger, so its decisions are unchanged.
+  - An explicit `allowed_bodies` that omits the finger, including `()`, now also reports the enclosed finger.
+- **The collision corpus is still the one recorded from mj_manipulator 2.0.0 on MuJoCo 3.14.0,** since
+  mj_manipulator is archived. The native validator's decisions under 4.0.1 equal every recorded one.
+
 ## [3.16.0] - 2026-11-10
 
 sscbirrt checks a trajectory piece at its own speed rather than at the velocity limits (#279): validation and

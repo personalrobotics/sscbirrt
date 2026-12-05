@@ -51,7 +51,8 @@ def test_plan_native_finite_problem_on_a_small_world():
         seed=0,
     )
     assert r.success and r.backend == "native"
-    assert r.provenance["snapshot_sha256"] and r.provenance["scene_mjb_sha256"] and r.provenance["mujoco"] == "3.14.0"
+    assert r.provenance["snapshot_sha256"] and r.provenance["scene_mjb_sha256"]
+    assert r.provenance["mujoco"] == mujoco.__version__
     assert r.stats["state_checks"] > 0
     # A Python validator in the loop is refused with a reason naming it.
     from sscbirrt import CBiRRT

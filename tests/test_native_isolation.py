@@ -91,7 +91,9 @@ class TestMuJoCoIsolation:
         assert r.success and r.backend == "native"
         assert r.provenance["scene_mjb_sha256"] == checker.scene.provenance["mjb_sha256"]
         assert r.provenance["snapshot_sha256"] == checker.snapshot.sha256
-        assert r.provenance["mujoco"] == "3.14.0"
+        import mujoco
+
+        assert r.provenance["mujoco"] == mujoco.__version__  # the MuJoCo the scene ran on
 
     def test_concurrent_solves_equal_their_single_threaded_runs(self):
         planner, problem, _ = self._problem("native")

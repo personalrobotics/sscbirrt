@@ -30,7 +30,7 @@ def _load():
     try:
         import mujoco
     except ImportError:
-        raise NativeUnsupported(["mujoco is not installed; install sscbirrt[mujoco] (mujoco==3.14.0)"]) from None
+        raise NativeUnsupported(["mujoco is not installed; install sscbirrt[mujoco] (mujoco==4.0.1)"]) from None
     try:
         import importlib
 

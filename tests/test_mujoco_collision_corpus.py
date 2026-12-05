@@ -42,7 +42,9 @@ def _checker(scenario):
 
 
 def test_corpus_is_checked_in(corpus):
-    assert corpus["scenarios"] and corpus["versions"]["mujoco"] == mujoco.__version__
+    # Recorded once, from mj_manipulator 2.0.0 on MuJoCo 3.14.0: mj_manipulator is archived, so the corpus
+    # cannot be re-recorded. The decisions below are checked under the installed MuJoCo (4.0.1 since #290).
+    assert corpus["scenarios"] and corpus["versions"]["mujoco"] == "3.14.0"
     names = {s["name"] for s in corpus["scenarios"]}
     assert {
         "free_arm_no_margin",

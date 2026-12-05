@@ -17,7 +17,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        python-version: ["3.10", "3.11", "3.12"]
+        python-version: ["3.11", "3.12", "3.13"]
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
 
@@ -69,7 +69,7 @@ jobs:
       - name: The installed wheel matches the manifest and both models compile
         run: |
           uv venv --python 3.12 "$RUNNER_TEMP/assets-env"
-          uv pip install --python "$RUNNER_TEMP/assets-env/bin/python" "$RUNNER_TEMP"/assets-dist/*.whl "mujoco==3.14.0"
+          uv pip install --python "$RUNNER_TEMP/assets-env/bin/python" "$RUNNER_TEMP"/assets-dist/*.whl "mujoco==4.0.1"
           "$RUNNER_TEMP/assets-env/bin/python" assets/verify.py
 
   cpp:
@@ -87,7 +87,7 @@ jobs:
           uv pip install --python "$RUNNER_TEMP/ssik-env/bin/python" "ssik>=8.2,<9" "sstsr>=4,<5"
           echo "SSIK_CMAKE_DIR=$("$RUNNER_TEMP/ssik-env/bin/python" -c 'import ssik; print(ssik.get_cmake_dir())')" >> "$GITHUB_ENV"
           echo "SSTSR_CMAKE_DIR=$("$RUNNER_TEMP/ssik-env/bin/python" -c 'import tsr; print(tsr.get_cmake_dir())')" >> "$GITHUB_ENV"
-          uv pip install --python "$RUNNER_TEMP/ssik-env/bin/python" "mujoco==3.14.0"
+          uv pip install --python "$RUNNER_TEMP/ssik-env/bin/python" "mujoco==4.0.1"
           echo "MUJOCO_DIR=$("$RUNNER_TEMP/ssik-env/bin/python" -c 'import mujoco, os; print(os.path.dirname(mujoco.__file__))')" >> "$GITHUB_ENV"
       - name: Configure
         run: cmake -S cpp -B build/cpp -DCMAKE_BUILD_TYPE=Debug -DSSCBIRRT_SANITIZE=ON -DSSCBIRRT_WITH_SSIK=ON -DSSCBIRRT_SSIK_CMAKE_DIR="$SSIK_CMAKE_DIR" -DSSCBIRRT_SSTSR_CMAKE_DIR="$SSTSR_CMAKE_DIR" -DSSCBIRRT_WITH_MUJOCO=ON -DSSCBIRRT_MUJOCO_DIR="$MUJOCO_DIR"

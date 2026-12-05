@@ -28,11 +28,11 @@ import hashlib
 import importlib.metadata as md
 import json
 import sys
+import tomllib
 from pathlib import Path
 from typing import Any
 
 import numpy as np
-import tomllib
 
 DENSE = 20001  # states of the dense diagnostic recheck over the whole trajectory
 

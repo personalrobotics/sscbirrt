@@ -748,7 +748,7 @@ against `cmake --install`'s output, not the source tree, exactly as ssik's
 ### Release wheels (#153, v3.0.0)
 
 `release.yml` builds the wheels with cibuildwheel from the settings in
-`pyproject.toml`: CPython 3.10 through 3.14 on manylinux_2_28 x86_64 and
+`pyproject.toml`: CPython 3.11 through 3.14 on manylinux_2_28 x86_64 and
 macOS arm64, the platforms for which the mujoco wheel we build against
 exists. Two rules keep the dependency boundary intact in the published
 artifacts. First, **libmujoco is excluded from wheel repair** (auditwheel and
@@ -1272,7 +1272,9 @@ compares it with `mj_version()` of the library it loaded and
 Any difference refuses the scene with a reason naming the three versions.
 The `mujoco` extra pins the exact version the wheel was built against:
 **`mujoco==3.14.0`**, the latest release, which #93 names for the first
-verified artifact; the workspace moves to it with this milestone. The
+verified artifact; the workspace moves to it with this milestone. The pin
+moved to **`mujoco==4.0.1`** with personalrobotics/sscbirrt#290, which also raised
+`requires-python` to 3.11, as MuJoCo 4 requires. The
 3.14.0 headers carry every entry point and field this contract uses
 (`mj_loadModelBuffer`, `mj_saveModel`, `mj_sizeModel`, `mj_kinematics`,
 `mj_collision`, `mj_makeData`, `mj_deleteData`, `mj_deleteModel`,
