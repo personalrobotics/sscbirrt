@@ -4,6 +4,7 @@
 """The owned MuJoCo scene and immutable snapshots from Python (#93, #137)."""
 
 import gc
+import re
 
 import numpy as np
 import pytest
@@ -190,7 +191,8 @@ class TestPublicConstruction:
         return native_mujoco.Snapshot.from_state(scene, data.qpos, data.mocap_pos, data.mocap_quat, [att], **kw)
 
     def test_none_empty_and_explicit_allowed_bodies_mean_three_things(self, scene, model):
-        # The can, held on the finger, contains the finger (no contact) and touches the gripper base and link1's end.
+        # The can, held on the finger, contains the finger and touches the gripper base and link1's end. MuJoCo 4.0.1
+        # reports the contained finger as a contact; 3.14.0 did not (#290). The derived rule allows the finger.
         q = np.array([0.4, -0.3])
 
         def touching(snapshot):
@@ -202,10 +204,11 @@ class TestPublicConstruction:
         legacy = native_mujoco.Snapshot.capture(scene, self._state(model), {"can": (FINGER, np.eye(4))})
         assert derived.sha256 == legacy.sha256  # None is the existing derived gripper-subtree rule
         assert touching(derived) == {"robot/link1"}
-        assert touching(self._snap(scene, model, ())) == {"robot/link1", BASE}  # () allows nothing
-        # Exact bodies, not subtrees: link1 alone leaves the base; link1 and the base make the state valid.
-        assert touching(self._snap(scene, model, ["robot/link1"])) == {BASE}
-        assert touching(self._snap(scene, model, ["robot/link1", BASE])) == set()
+        assert touching(self._snap(scene, model, ())) == {"robot/link1", BASE, FINGER}  # () allows nothing
+        # Exact bodies, not subtrees: link1 alone leaves the base and the finger; all three make the state valid.
+        assert touching(self._snap(scene, model, ["robot/link1"])) == {BASE, FINGER}
+        assert touching(self._snap(scene, model, ["robot/link1", BASE])) == {FINGER}
+        assert touching(self._snap(scene, model, ["robot/link1", BASE, FINGER])) == set()
         assert self._snap(scene, model, [FINGER, BASE]).sha256 == derived.sha256
 
     @settings(max_examples=25, deadline=None)
@@ -295,9 +298,10 @@ def test_unavailable_reason_is_a_string_when_the_module_is_missing(monkeypatch):
 
 
 def test_version_mismatch_is_refused_with_all_three_versions(monkeypatch):
+    built = re.escape(native_mujoco._load().compiled_mujoco_version())
     monkeypatch.setattr(native_mujoco, "_module", None)
     monkeypatch.setattr(mujoco, "__version__", "9.9.9")
-    with pytest.raises(NativeUnsupported, match="built against 3.14.0.*installed mujoco package 9.9.9"):
+    with pytest.raises(NativeUnsupported, match=f"built against {built}.*installed mujoco package 9.9.9"):
         native_mujoco._load()
     monkeypatch.undo()
     monkeypatch.setattr(native_mujoco, "_module", None)

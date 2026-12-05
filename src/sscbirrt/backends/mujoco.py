@@ -10,7 +10,7 @@ from sscbirrt.interfaces.collision_checker import CollisionChecker
 try:
     import mujoco
 except ImportError:
-    raise ImportError('The MuJoCo backend requires mujoco: pip install "sscbirrt[mujoco]" (mujoco==3.14.0)') from None
+    raise ImportError('The MuJoCo backend requires mujoco: pip install "sscbirrt[mujoco]" (mujoco==4.0.1)') from None
 
 
 def _names(model: "mujoco.MjModel", kind: str) -> list[str]:

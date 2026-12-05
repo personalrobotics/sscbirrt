@@ -3,7 +3,7 @@ name = "sscbirrt"
 version = "3.16.0"
 description = "CBiRRT: a motion planner over sets of starts, goals, and path constraints that also times its paths, with a C++ core and Task Space Regions"
 readme = "README.md"
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 license = "MIT"
 license-files = ["LICENSE"]
 keywords = ["motion-planning", "cbirrt", "rrt", "task-space-regions", "tsr", "manipulation", "robotics", "mujoco"]
@@ -14,7 +14,6 @@ classifiers = [
     "Operating System :: POSIX :: Linux",
     "Operating System :: MacOS",
     "Programming Language :: Python :: 3",
-    "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
@@ -40,7 +39,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-mujoco = ["mujoco==3.14.0"]  # exact: sscbirrt._native_mujoco is built against this MuJoCo and refuses another (docs/native-design.md, v1.7.0)
+mujoco = ["mujoco==4.0.1"]  # exact: sscbirrt._native_mujoco is built against this MuJoCo and refuses another (docs/native-design.md, v1.7.0)
 ssik = ["ssik>=8.2,<9"]  # 8.2 ships ssik.cpp.solver_data and ssik::Solver: every native family (ssik#707, #220)
 # `sscbirrt-demo`: rendered MuJoCo scenarios. The robot models come from the sscbirrt-assets data wheel;
 # imageio[ffmpeg] brings its own ffmpeg binary, so no system package is needed.
@@ -72,7 +71,7 @@ sscbirrt-assets = { path = "assets" }
 # ssik is a build requirement so the isolated build can ask it for the ssik_cpp CMake package
 # (SSCBIRRT_WITH_SSIK=AUTO); without it the extension builds with the adapter disabled. sstsr is one because the native
 # pose regions are its C++ core, found through tsr.get_cmake_dir() (#184); find_package pins no version.
-requires = ["scikit-build-core>=0.10", "pybind11>=2.12", "ssik>=8.2,<9", "mujoco==3.14.0", "sstsr>=4,<5"]
+requires = ["scikit-build-core>=0.10", "pybind11>=2.12", "ssik>=8.2,<9", "mujoco==4.0.1", "sstsr>=4,<5"]
 build-backend = "scikit_build_core.build"
 
 # The C++ core under cpp/ is the primary build; the wheel reuses it with the Python
@@ -86,17 +85,17 @@ cmake.define = { SSCBIRRT_BUILD_PYTHON = "ON", SSCBIRRT_BUILD_TESTS = "OFF", SSC
 wheel.packages = ["src/sscbirrt"]
 sdist.include = ["cpp/", "src/", "tests/", "tools/", "docs/"]
 
-# Release wheels (.github/workflows/release.yml, #153): CPython 3.10 through 3.14 on manylinux_2_28 x86_64 and
+# Release wheels (.github/workflows/release.yml, #153): CPython 3.11 through 3.14 on manylinux_2_28 x86_64 and
 # macOS arm64, the platforms the mujoco wheel we build against covers. Inside the manylinux image there is no
 # Eigen; the CMake build downloads the pinned one. libmujoco is deliberately NOT bundled: sscbirrt._native_mujoco
 # links the mujoco wheel's own library through an rpath and refuses any other version, so the repair step
 # excludes it on both platforms. Every built wheel is installed with the extras and runs the reference
 # artifact check natively before it is kept.
 [tool.cibuildwheel]
-build = "cp310-* cp311-* cp312-* cp313-* cp314-*"
+build = "cp311-* cp312-* cp313-* cp314-*"
 skip = ["*-musllinux_*", "*-manylinux_i686", "*-win*", "pp*", "*linux_aarch64", "cp314t-*"]
 build-verbosity = 1
-test-requires = ["mujoco==3.14.0", "ssik>=8.2,<9"]
+test-requires = ["mujoco==4.0.1", "ssik>=8.2,<9"]
 test-command = [
     "python -c \"import sscbirrt._native as n; assert n.has_ssik(), n.ssik_unavailable_reason(); from sscbirrt.backends import native_mujoco as m; assert m.available(), m.unavailable_reason(); print('wheel: ssik and mujoco native modules ok')\"",
     "python {project}/tools/reference_artifact.py --backend native --check",
@@ -105,7 +104,7 @@ test-command = [
 
 [tool.cibuildwheel.linux]
 manylinux-x86_64-image = "manylinux_2_28"
-repair-wheel-command = "auditwheel repair -w {dest_dir} --exclude libmujoco.so.3.14.0 {wheel}"
+repair-wheel-command = "auditwheel repair -w {dest_dir} --exclude libmujoco.so.4.0.1 {wheel}"
 
 [tool.cibuildwheel.macos]
 archs = ["arm64"]

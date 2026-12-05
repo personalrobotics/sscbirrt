@@ -45,7 +45,7 @@ jobs:
       - name: The installed wheel matches the manifest and both models compile
         run: |
           uv venv --python 3.12 "$RUNNER_TEMP/env"
-          uv pip install --python "$RUNNER_TEMP/env/bin/python" dist/*.whl "mujoco==3.14.0"
+          uv pip install --python "$RUNNER_TEMP/env/bin/python" dist/*.whl "mujoco==4.0.1"
           "$RUNNER_TEMP/env/bin/python" assets/verify.py
       - uses: actions/upload-artifact@v4
         with:

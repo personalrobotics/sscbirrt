@@ -61,7 +61,7 @@ pip install "sscbirrt[mujoco,ssik]" sscbirrt-assets   # plus MuJoCo, analytical 
 pip install "sscbirrt[demo]" && sscbirrt-demo         # everything above, and the rendered demos (MP4s in ./sscbirrt-demo)
 ```
 
-Wheels for Linux x86_64 and macOS arm64, Python 3.10 through 3.14, include the
+Wheels for Linux x86_64 and macOS arm64, Python 3.11 through 3.14, include the
 native core with the SSIK and MuJoCo adapters. `numpy` and `sstsr` (Task Space
 Regions, imported as `tsr`) are installed as dependencies; the `mujoco` extra
 pins the exact MuJoCo the extension is built against. `sscbirrt-assets` packages
@@ -888,7 +888,7 @@ configuration, tries a few random restarts within each joint's limits. Pass
 
 ### Native MuJoCo scene (collision checking in C++)
 
-With `sscbirrt[mujoco]` (pinned to `mujoco==3.14.0`, the version the extension
+With `sscbirrt[mujoco]` (pinned to `mujoco==4.0.1`, the version the extension
 is built against), collision checking can run natively against a MuJoCo world
 the planner owns:
 

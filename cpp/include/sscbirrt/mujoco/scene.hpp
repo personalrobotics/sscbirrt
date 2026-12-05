@@ -22,11 +22,11 @@ struct SceneProvenance {
   std::string mjb_sha256;         // of the bytes the scene was loaded from: the scene's identity
 };
 
-// The MuJoCo version this library was compiled against (mjVERSION_HEADER, e.g. 3014000 for 3.14.0) and the
+// The MuJoCo version this library was compiled against (mjVERSION_HEADER, e.g. 4000001 for 4.0.1) and the
 // one it loaded at runtime (mj_version()). They must agree; Scene refuses to construct otherwise.
 int compiled_mujoco_version();
 int loaded_mujoco_version();
-std::string compiled_mujoco_version_string();  // "3.14.0"
+std::string compiled_mujoco_version_string();  // "4.0.1"
 
 // An mjModel the planner owns, loaded from the MJB bytes of a compiled model. Read-only after construction
 // and shared by every validator and solve; the model that produced the bytes may be destroyed or changed.
