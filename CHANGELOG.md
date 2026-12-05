@@ -6,6 +6,8 @@ follows [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [4.0.0]
+
 sscbirrt moves to MuJoCo 4.0.1 (#290, step 3 of personalrobotics/robot-code#205).
 
 ### Changed
